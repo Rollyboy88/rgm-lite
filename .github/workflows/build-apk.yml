@@ -24,6 +24,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # default also installs the removed "tools" package, which now fails
+          packages: platform-tools
 
       - name: Install SDK platform, build-tools and NDK
         run: |
